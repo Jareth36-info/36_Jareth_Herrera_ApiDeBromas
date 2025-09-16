@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuck Norris Jokes</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e3f2fd;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #1565c0;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    #joke-container {
+      margin: 20px;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    #joke-container:hover {
+      transform: scale(1);
+    }
+
+    #joke {
+      font-size: 17px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 22px;
+      font-size: 15px;
+      border: none;
+      background: #42a5f5;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #1e88e5;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <h1>Bromas de Chuck Norris</h1>
+  <div id="joke-container">
+    <p id="joke">Clickea el siguiente boton para obtener un chiste.</p>
+  </div>
+  <button onclick="getJoke()">Mostrar chiste</button>
+
+  <script>
+    async function getJoke() {
+      try {
+        const response = await fetch("https://api.chucknorris.io/jokes/random");
+        const data = await response.json();
+        document.getElementById("joke").innerText = data.value;
+      } catch (error) {
+        document.getElementById("joke").innerText = "Ocurrió un error al cargar el chiste.";
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
